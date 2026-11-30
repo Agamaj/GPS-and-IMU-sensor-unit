@@ -32,6 +32,10 @@ gps_data = {
 }
 
 def to_float(value):
+    """
+    Helper function which converts a value to a floating point number.
+    Used only in parse_nmea.
+    """
     try:
         return float(value) if value else None
     except ValueError:
@@ -39,6 +43,10 @@ def to_float(value):
 
 
 def to_int(value):
+    """
+    Helper function which converts a value to an integer number.
+    Used only in parse_nmea.
+    """
     try:
         return int(value) if value else None
     except ValueError:
@@ -47,7 +55,8 @@ def to_int(value):
 
 def convert_coordinate(value, direction):
     """
-    Convert NMEA coordinate ddmm.mmmm to decimal degrees.
+    Converts NMEA coordinate ddmm.mmmm to decimal degrees.
+    Used only in parse_nmea.
     """
     if not value or not direction:
         return None
@@ -68,6 +77,14 @@ def convert_coordinate(value, direction):
 
 
 def checksum_valid(sentence):
+    """
+    Function which checks if an NMEA sentence is valid.
+    Input:
+        sentence
+            A string of characters. A valid sentence has to contain an * as part of the checksum.
+    Output:
+        The function evaluates to either true or false.
+    """
     if "*" not in sentence:
         return False
 
@@ -86,6 +103,9 @@ def checksum_valid(sentence):
 
 
 def parse_nmea(sentence, gps_data):
+    """
+    Function which parses the NMEA sentences and interprets the data, saves them into gps_data.
+    """
 
     sentence = sentence.strip()
 
@@ -179,6 +199,10 @@ def parse_nmea(sentence, gps_data):
 
 
 def update():
+    """
+    Function called by the user in the main loop, updates the gps_data variable with the newest data coming from the GPS module, over UART.
+    It has no inputs or outputs, only works with the gps_data variable.
+    """
 
     global buffer
 
@@ -214,10 +238,17 @@ def update():
 
 
 def get_data():
+    """
+    User function for obtaining a copy of the gps_data struct (I'm not sure if it's actually a struct, I just made that up, but it does sound pretty nice right>).
+    """
     return gps_data.copy()
 
 
 def has_fix():
+    """
+    Simple user function which returns Null when there is no fix, and returns True when any fix has been achieved.
+    It has no inputs.
+    """
     return (
         gps_data["fix_quality"] is not None
         and gps_data["fix_quality"] > 0
