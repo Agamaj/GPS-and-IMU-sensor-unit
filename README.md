@@ -11,7 +11,7 @@ display with two selectable screen modes:
 
 -	Sensor data visualization.
 -	GPS navigation with a directional arrow.
--	
+
 The screen mode is selected using a push button
 connected to GPIO17.
 The device also provides GPS status indication,
