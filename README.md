@@ -286,20 +286,20 @@ system functionality.
 
 | Test | Expected Result | Status |
 |------|-----------------|--------|
-| System initialization | All available modules initialize correctly. | Pending |
-| IMU calibration | Gyroscope offsets are calculated. | Pending |
-| IMU measurement | Acceleration and angular velocity respond to movement. | Pending |
-| GPS reception | Incoming GPS data is processed correctly. | Pending |
-| GPS fix | Valid navigation data becomes available. | Pending |
-| GPS timeout | Outdated GPS data is identified. | Pending |
-| OLED visualization | Sensor and navigation data are displayed correctly. | Pending |
-| Button control | Display mode changes after pressing the button. | Pending |
-| Wi-Fi connection | The device connects to the configured network. | Pending |
-| Wi-Fi signal indication | Signal strength is displayed correctly. | Pending |
-| Wi-Fi disconnection | The Wi-Fi icon starts blinking. | Pending |
-| Wi-Fi reconnection | The system attempts to restore the connection. | Pending |
-| IMU reconnection | The sensor is reinitialized and recalibrated. | Pending |
-| System stability | The application operates without unexpected interruption. | Pending |
+| System initialization | All available modules initialize correctly. | done |
+| IMU calibration | Gyroscope offsets are calculated. | done |
+| IMU measurement | Acceleration and angular velocity respond to movement. | done |
+| GPS reception | Incoming GPS data is processed correctly. | done |
+| GPS fix | Valid navigation data becomes available. | done |
+| GPS timeout | Outdated GPS data is identified. | done |
+| OLED visualization | Sensor and navigation data are displayed correctly. | done |
+| Button control | Display mode changes after pressing the button. | done |
+| Wi-Fi connection | The device connects to the configured network. | done |
+| Wi-Fi signal indication | Signal strength is displayed correctly. | done |
+| Wi-Fi disconnection | The Wi-Fi icon starts blinking. | done |
+| Wi-Fi reconnection | The system attempts to restore the connection. | done |
+| IMU reconnection | The sensor is reinitialized and recalibrated. | done |
+| System stability | The application operates without unexpected interruption. | done |
 
 ###  Error Handling and Recovery
 ________________________________________
