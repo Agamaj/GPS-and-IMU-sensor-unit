@@ -1,8 +1,22 @@
 # GPS and IMU Sensor Unit
 
-### Device funcionality
+##  Device Functionality
+The GPS and IMU Sensor Unit is a portable navigation
+and motion measurement device based on the Raspberry
+Pi Pico W.
+The system processes GPS position, speed, altitude,
+acceleration and angular velocity data in real time.
+The measured data is displayed on an SSD1306 OLED
+display with two selectable screen modes:
 
-Every second, MCU reads sensor raw data and computes exact location, acceleration/speed, direction of the movement. Results will be shown on the OLED display clearly. We also may add a small arrow showing a direction of the movement or a GPS and WiFi sign for indicating network stability - all of this is optional and doesn't need to be included in the code.
+-	Sensor data visualization.
+-	GPS navigation with a directional arrow.
+-	
+The screen mode is selected using a push button
+connected to GPIO17.
+The device also provides GPS status indication,
+Wi-Fi connection monitoring, signal strength
+visualization and automatic sensor reconnection.
 
 ###  Program Functionality and Timing
 
@@ -101,6 +115,13 @@ The IMU sensor and OLED display share the same I2C bus.
 ________________________________________
 
 ## Pin Connections
+
+### Push Button
+- Signal -> Pico GP17
+- GND -> Pico GND
+- Internal pull-up resistor enabled
+- Active-low input
+- Software debounce: 250 ms
 
 ### GPS NEO-6M
 
