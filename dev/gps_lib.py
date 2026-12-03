@@ -78,12 +78,14 @@ def convert_coordinate(value, direction):
 
 def checksum_valid(sentence):
     """
-    Function which checks if an NMEA sentence is valid.
-    Input:
-        sentence
-            A string of characters. A valid sentence has to contain an * as part of the checksum.
-    Output:
-        The function evaluates to either true or false.
+    Checks whether an NMEA sentence has a valid checksum.
+
+    Args:
+        sentence (str): An NMEA sentence. A valid sentence must
+            contain an asterisk (*) followed by a hexadecimal checksum.
+
+    Returns:
+        bool: True if the checksum is valid, False otherwise.
     """
     if "*" not in sentence:
         return False

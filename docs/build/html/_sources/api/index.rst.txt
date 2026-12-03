@@ -5,3 +5,5 @@ API reference
 	:maxdepth: 2
 	
 	gps
+	imu
+	oled

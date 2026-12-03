@@ -161,12 +161,14 @@
 <a class="viewcode-back" href="../api/gps.html#gps_lib.checksum_valid">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">checksum_valid</span><span class="p">(</span><span class="n">sentence</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Function which checks if an NMEA sentence is valid.</span>
-<span class="sd">    Input:</span>
-<span class="sd">        sentence</span>
-<span class="sd">            A string of characters. A valid sentence has to contain an * as part of the checksum.</span>
-<span class="sd">    Output:</span>
-<span class="sd">        The function evaluates to either true or false.</span>
+<span class="sd">    Checks whether an NMEA sentence has a valid checksum.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        sentence (str): An NMEA sentence. A valid sentence must</span>
+<span class="sd">            contain an asterisk (*) followed by a hexadecimal checksum.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        bool: True if the checksum is valid, False otherwise.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="s2">"*"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">sentence</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">False</span>

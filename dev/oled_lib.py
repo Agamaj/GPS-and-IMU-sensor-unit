@@ -11,15 +11,22 @@ GPS_X = ICON_X - 27       # x = 87
 GPS_Y = 2                 # y = 2
 HEADER_LINE_Y = 13
 
-# Minimální posun v metrech pro aktualizaci směru chůze (filtruje drift GPS v klidu)
+# Minimum movement in meters to update walking direction (filters GPS drift when stationary)
 MIN_MOVE_METERS = 2.5
 
 
 class OledDisplay:
+    """Class for managing the SH1106/SSD1306 OLED display, UI layouts, icons, and navigation screens."""
+
     def __init__(self, i2c):
+        """Initialize the OLED display object.
+
+        :param i2c: Initialized I2C bus object.
+        :type i2c: machine.I2C
+        """
         self.oled = SH1106_I2C(i2c)
 
-        # Stavové proměnné pro výpočet směru pohybu a nadmořské výšky z GPS
+        # State variables for calculating movement direction and altitude from GPS
         self.ref_lat = None
         self.ref_lon = None
         self.bearing = None
@@ -32,6 +39,13 @@ class OledDisplay:
 
     @staticmethod
     def rssi_to_bars(rssi):
+        """Convert an RSSI signal strength value into a number of signal bars (0 to 4).
+
+        :param rssi: RSSI value in dBm.
+        :type rssi: float or int or None
+        :return: Number of signal bars (0-4).
+        :rtype: int
+        """
         if rssi is None:
             return 0
         rssi = round(rssi)
@@ -46,18 +60,32 @@ class OledDisplay:
 
     @staticmethod
     def _format_time(raw_time):
+        """Format raw GPS time string into HH:MM:SS format.
+
+        :param raw_time: Raw time string from GPS.
+        :type raw_time: str or None
+        :return: Formatted time string.
+        :rtype: str
+        """
         if not raw_time or len(raw_time) < 6:
             return "--:--:--"
         return f"{raw_time[0:2]}:{raw_time[2:4]}:{raw_time[4:6]}"
 
     @staticmethod
     def _bearing_to_cardinal(deg):
+        """Convert a heading angle in degrees into a cardinal direction abbreviation.
+
+        :param deg: Heading angle in degrees (0-360).
+        :type deg: float or int
+        :return: Cardinal direction string (e.g., 'N', 'NE', 'E').
+        :rtype: str
+        """
         dirs = ("S ", "SV", "V ", "JV", "J ", "JZ", "Z ", "SZ")
         idx = int((deg + 22.5) // 45) % 8
         return dirs[idx]
 
     def reset_navigation(self):
-        """Vynuluje výchozí bod pro měření směru a převýšení."""
+        """Reset the reference points for direction and elevation measurements."""
         self.ref_lat = None
         self.ref_lon = None
         self.bearing = None
@@ -66,15 +94,18 @@ class OledDisplay:
         self.base_alt = self.filtered_alt
 
     def update_navigation(self, gps_data, has_fix):
-        """
-        Průběžně počítá směr chůze (azimut) ze změny GPS souřadnic
-        a vyhlazenou nadmořskou výšku + převýšení.
+        """Continuously compute walking direction (azimuth) from GPS coordinate changes and filtered altitude/elevation.
+
+        :param gps_data: Dictionary containing GPS data fields.
+        :type gps_data: dict
+        :param has_fix: Flag indicating whether a valid GPS fix is established.
+        :type has_fix: bool
         """
         if not has_fix:
             self.is_moving = False
             return
 
-        # 1. Výpočet vyhlazené nadmořské výšky a relativního převýšení
+        # 1. Calculation of filtered altitude and relative elevation change
         raw_alt = gps_data.get("altitude")
         if raw_alt is not None:
             if self.filtered_alt is None:
@@ -85,7 +116,7 @@ class OledDisplay:
             if self.base_alt is None:
                 self.base_alt = self.filtered_alt
 
-        # 2. Výpočet směru pohybu ze změny zeměpisné šířky a délky
+        # 2. Calculation of movement direction from latitude and longitude changes
         lat = gps_data.get("latitude")
         lon = gps_data.get("longitude")
         if lat is None or lon is None:
@@ -96,7 +127,7 @@ class OledDisplay:
             self.ref_lon = lon
             return
 
-        # Přepočet rozdílu souřadnic na metry (dx = východ, dy = sever)
+        # Convert coordinate differences to meters (dx = east, dy = north)
         mean_lat_rad = math.radians((self.ref_lat + lat) * 0.5)
         dy = math.radians(lat - self.ref_lat) * 6371000.0
         dx = math.radians(lon - self.ref_lon) * 6371000.0 * math.cos(mean_lat_rad)
@@ -114,23 +145,41 @@ class OledDisplay:
             self.is_moving = False
 
     def clear_all(self):
+        """Clear the entire display buffer."""
         self.oled.fill(0)
 
     def clear_body(self):
-        """Vymaže pouze datovou oblast pod horní stavovou lištou (ikony zůstanou)."""
+        """Clear only the data area below the top status bar, keeping icons intact."""
         self.oled.fill_rect(
             0, HEADER_LINE_Y + 2, OLED_WIDTH, OLED_HEIGHT - (HEADER_LINE_Y + 2), 0
         )
 
     def draw_header_line(self):
+        """Draw the horizontal divider line below the status bar."""
         self.oled.hline(0, HEADER_LINE_Y, OLED_WIDTH, 1)
 
     def draw_message(self, text, x=0, y=28):
+        """Clear the display and render a centered or positioned message string.
+
+        :param text: Message string to display.
+        :type text: str
+        :param x: Horizontal coordinate (default: 0).
+        :type x: int
+        :param y: Vertical coordinate (default: 28).
+        :type y: int
+        """
         self.clear_all()
         self.oled.text(text, x, y)
         self.oled.show()
 
     def draw_wifi_icon(self, bars, visible=True):
+        """Draw the WiFi signal strength icon in the status bar.
+
+        :param bars: Number of signal bars (0-4).
+        :type bars: int
+        :param visible: Visibility flag (default: True).
+        :type visible: bool
+        """
         self.oled.fill_rect(ICON_X - 1, ICON_Y, 16, 12, 0)
         if not visible or bars <= 0:
             return
@@ -160,12 +209,27 @@ class OledDisplay:
             self.oled.pixel(cx + 7, y + 3, 1)
 
     def draw_gps_icon(self, connected):
+        """Draw the GPS status icon in the status bar.
+
+        :param connected: Flag indicating GPS connection status.
+        :type connected: bool
+        """
         self.oled.fill_rect(GPS_X - 3, 0, 28, 12, 0)
         if connected:
             self.oled.text("GPS", GPS_X, GPS_Y, 1)
 
     def draw_sensor_data(self, gps_data, gps_active, has_fix, imu_data):
-        """REŽIM 0: Textová data z GPS a MPU6050."""
+        """Render MODE 0 screen displaying text data from GPS and MPU6050 sensors.
+
+        :param gps_data: Dictionary containing GPS data fields.
+        :type gps_data: dict
+        :param gps_active: Flag indicating if GPS module is active.
+        :type gps_active: bool
+        :param has_fix: Flag indicating valid GPS fix.
+        :type has_fix: bool
+        :param imu_data: Dictionary containing IMU data fields, or None.
+        :type imu_data: dict or None
+        """
         self.clear_body()
 
         lat = gps_data.get("latitude")
@@ -214,32 +278,45 @@ class OledDisplay:
             self.oled.text("Hledam I2C...", 0, 52)
 
     def _draw_compass_circle(self, cx, cy, r):
-        """Vykreslí obrys kompasu a značky světových stran."""
+        """Draw the compass outline circle and cardinal markers.
+
+        :param cx: Center X coordinate.
+        :type cx: int
+        :param cy: Center Y coordinate.
+        :type cy: int
+        :param r: Radius of the compass circle.
+        :type r: int
+        """
         for deg in range(0, 360, 15):
             rad = math.radians(deg)
             x = int(round(cx + math.sin(rad) * r))
             y = int(round(cy - math.cos(rad) * r))
             self.oled.pixel(x, y, 1)
 
-        # Výraznější značky pro V, J, Z (sever má nahoře písmeno N)
+        # Prominent markers for E, S, W (North has letter N above)
         self.oled.hline(cx + r - 2, cy, 3, 1)
         self.oled.vline(cx, cy + r - 2, 3, 1)
         self.oled.hline(cx - r, cy, 3, 1)
 
     def draw_motion_arrow_screen(self, gps_data, has_fix=True, imu_data=None):
-        """
-        REŽIM 1: Vykreslí šipku směru chůze ze změny GPS souřadnic,
-        rychlost a vypočítanou nadmořskou výšku + převýšení.
+        """Render MODE 1 screen displaying walking direction arrow, speed, altitude, and elevation change.
+
+        :param gps_data: Dictionary containing GPS data fields.
+        :type gps_data: dict
+        :param has_fix: Flag indicating valid GPS fix (default: True).
+        :type has_fix: bool
+        :param imu_data: Dictionary containing IMU data fields, or None (default: None).
+        :type imu_data: dict or None
         """
         self.clear_body()
 
-        # Levý sloupec textových údajů (max 8 znaků = 64 px -> nezasahuje do kompasu)
+        # Left text data column
         spd = gps_data.get("speed_kmh")
         if spd is None and gps_data.get("speed_knots") is not None:
             spd = gps_data["speed_knots"] * 1.852
         spd = spd or 0.0
 
-        # 1. Směr a azimut
+        # 1. Direction and azimuth
         if self.bearing is not None:
             card = self._bearing_to_cardinal(self.bearing)
             self.oled.text(f"{card}{int(round(self.bearing)):03d}st", 0, 17)
@@ -248,23 +325,23 @@ class OledDisplay:
         else:
             self.oled.text("Jdi >3m", 0, 17)
 
-        # 2. Rychlost chůze
+        # 2. Walking speed
         self.oled.text(f"{spd:4.1f}km/h", 0, 29)
 
-        # 3. Vypočítaná nadmořská výška
+        # 3. Calculated altitude
         if self.filtered_alt is not None:
             self.oled.text(f"Alt:{int(round(self.filtered_alt))}m", 0, 42)
         else:
             self.oled.text("Alt:---m", 0, 42)
 
-        # 4. Vypočítaná změna výšky oproti startu (převýšení)
+        # 4. Elevation change relative to start
         if self.filtered_alt is not None and self.base_alt is not None:
             delta_alt = self.filtered_alt - self.base_alt
             self.oled.text(f"dH:{delta_alt:+4.1f}m", 0, 54)
         else:
             self.oled.text("dH: ---", 0, 54)
 
-        # Pravá strana: kruhový kompas se šipkou směru chůze
+        # Right side: circular compass with direction arrow
         cx = 100
         cy = 40
         r = 16
@@ -273,11 +350,11 @@ class OledDisplay:
         self._draw_compass_circle(cx, cy, r)
 
         if self.bearing is None:
-            # Dokud se zařízení nepohne o 2,5 m, svítí jen středový bod
+            # Until device moves >2.5m, display only center dot
             self.oled.fill_rect(cx - 1, cy - 1, 3, 3, 1)
             return
 
-        # Směrový vektor šipky (0° = nahoru k N, 90° = doprava)
+        # Direction vector for arrow
         rad = math.radians(self.bearing)
         ux = math.sin(rad)
         uy = -math.cos(rad)
@@ -288,13 +365,13 @@ class OledDisplay:
         sx = int(round(cx - ux * (arrow_len // 2)))
         sy = int(round(cy - uy * (arrow_len // 2)))
 
-        # Tělo šipky
+        # Arrow body
         px = int(round(-uy))
         py = int(round(ux))
         self.oled.line(sx, sy, ex, ey, 1)
         self.oled.line(sx + px, sy + py, ex + px, ey + py, 1)
 
-        # Špička šipky
+        # Arrow head
         head_len = 5
         angle = math.atan2(uy, ux)
         lx = int(round(ex + math.cos(angle + 2.6) * head_len))
@@ -307,9 +384,11 @@ class OledDisplay:
         self.oled.line(lx, ly, rx, ry, 1)
 
     def show(self):
+        """Push the display buffer to the physical OLED screen."""
         self.oled.show()
 
     def poweroff(self):
+        """Clear the display and put the OLED screen into low-power sleep mode."""
         self.oled.fill(0)
         self.oled.show()
         self.oled.poweroff()

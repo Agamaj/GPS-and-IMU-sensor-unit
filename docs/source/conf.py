@@ -26,8 +26,8 @@ extensions = [
 ]
 
 autodoc_mock_imports = [
-    "machine"
-
+    "machine",
+    "sh1106",
 ]
 
 templates_path = ['_templates']
