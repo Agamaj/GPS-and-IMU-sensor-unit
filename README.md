@@ -379,7 +379,7 @@ single embedded system.
 -	Automatic sensor and network reconnection.
 
 ###  Final Prototype
-<img width="1819" height="2489" alt="processed-57E82581-52B9-4D8D-AF8E-F5AF11E3349F" src="https://github.com/user-attachments/assets/53c99274-4d7e-4001-908f-378599c5b5c7" />
+<img width="1419" height="2089" alt="processed-57E82581-52B9-4D8D-AF8E-F5AF11E3349F" src="https://github.com/user-attachments/assets/53c99274-4d7e-4001-908f-378599c5b5c7" />
 
 <!-- Insert photographs of the final device here. -->
 
