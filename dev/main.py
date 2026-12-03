@@ -21,11 +21,12 @@ GPS_TIMEOUT_MS = 3000
 DEBOUNCE_MS = 250
 
 is_wifi_connected = False
+wifi_disabled = False
 blink_state = True
 
 
 def main():
-    global is_wifi_connected, blink_state
+    global is_wifi_connected, wifi_disabled, blink_state
 
     i2c = I2C(0, sda=Pin(I2C_SDA_PIN), scl=Pin(I2C_SCL_PIN), freq=100_000)
     display = OledDisplay(i2c)
@@ -44,7 +45,7 @@ def main():
 
     def blink_callback(timer):
         global blink_state
-        if not is_wifi_connected:
+        if not is_wifi_connected and not wifi_disabled:
             blink_state = not blink_state
             display.draw_wifi_icon(4, visible=blink_state)
             display.show()
@@ -101,8 +102,8 @@ def main():
                     imu = None
                     imu_data = None
 
-            # 5. Kontrola Wi-Fi každých 5 sekund
-            if time.ticks_diff(now, last_wifi_check) >= WIFI_CHECK_MS:
+            # 5. Kontrola Wi-Fi každých 5 sekund (po prvním neúspěchu se vypne)
+            if not wifi_disabled and time.ticks_diff(now, last_wifi_check) >= WIFI_CHECK_MS:
                 last_wifi_check = now
                 if not wifi.isconnected():
                     is_wifi_connected = False
@@ -117,6 +118,11 @@ def main():
                     display.draw_wifi_icon(bars, visible=True)
                 else:
                     is_wifi_connected = False
+                    wifi_disabled = True
+                    blink_timer.deinit()
+                    display.draw_wifi_icon(0, visible=False)
+                    display.show()
+                    print("Wi-Fi nedostupna, pokracuji bez Wi-Fi.")
 
             # 6. Aktualizace výpočtů navigace a vykreslení displeje
             if time.ticks_diff(now, last_display_update) >= DISPLAY_UPDATE_MS:
