@@ -1,0 +1,252 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Verification &mdash; GPS and IMU Sensor Unit  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Member Roles" href="team.html" />
+    <link rel="prev" title="System Integration" href="integration.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            GPS and IMU Sensor Unit
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">System Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hardware.html">Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software.html">Software</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Hardware Component Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">System Integration</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">System Verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#objective">Objective</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#implemented-system-features">Implemented System Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#functional-verification">Functional Verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#error-handling-and-recovery">Error Handling and Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#final-integrated-application">Final Integrated Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#verification-conclusion">Verification Conclusion</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="team.html">Member Roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">GPS and IMU Sensor Unit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">System Verification</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/verification.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="system-verification">
+<h1>System Verification<a class="headerlink" href="#system-verification" title="Link to this heading"></a></h1>
+<section id="objective">
+<h2>Objective<a class="headerlink" href="#objective" title="Link to this heading"></a></h2>
+<p>The objective of the fourth week is to verify the functionality, reliability,
+and timing of the integrated GPS and IMU Sensor Unit.</p>
+<p>The system combines GPS navigation, inertial measurements, Wi-Fi connectivity,
+and an interactive OLED user interface on the Raspberry Pi Pico W.</p>
+</section>
+<section id="implemented-system-features">
+<h2>Implemented System Features<a class="headerlink" href="#implemented-system-features" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>GPS data acquisition and processing.</p></li>
+<li><p>Three-axis acceleration and angular velocity measurement.</p></li>
+<li><p>Automatic gyroscope calibration.</p></li>
+<li><p>GPS-based navigation and altitude processing.</p></li>
+<li><p>OLED visualization of sensor and navigation data.</p></li>
+<li><p>Manual display mode switching using GPIO17.</p></li>
+<li><p>Wi-Fi connection monitoring.</p></li>
+<li><p>Wi-Fi signal strength indication.</p></li>
+<li><p>Automatic Wi-Fi reconnection attempts.</p></li>
+<li><p>Automatic MPU-6050 reconnection and recalibration.</p></li>
+<li><p>GPS data freshness monitoring.</p></li>
+<li><p>Controlled system shutdown.</p></li>
+</ul>
+</section>
+<section id="functional-verification">
+<h2>Functional Verification<a class="headerlink" href="#functional-verification" title="Link to this heading"></a></h2>
+<p>The following tests are used to verify the integrated system functionality.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Functional verification tests</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 55.0%" />
+<col style="width: 15.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Test</p></th>
+<th class="head"><p>Expected Result</p></th>
+<th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>System initialization</p></td>
+<td><p>All available modules initialize correctly.</p></td>
+<td><p>Pending</p></td>
+</tr>
+<tr class="row-odd"><td><p>IMU calibration</p></td>
+<td><p>Gyroscope offsets are calculated.</p></td>
+<td><p>Pending</p></td>
+</tr>
+<tr class="row-even"><td><p>IMU measurement</p></td>
+<td><p>Acceleration and angular velocity respond to movement.</p></td>
+<td><p>Pending</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPS reception</p></td>
+<td><p>Incoming GPS data is processed correctly.</p></td>
+<td><p>Pending</p></td>
+</tr>
+<tr class="row-even"><td><p>GPS fix</p></td>
+<td><p>Valid navigation data becomes available.</p></td>
+<td><p>Pending</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPS timeout</p></td>
+<td><p>Outdated GPS data is identified.</p></td>
+<td><p>Pending</p></td>
+</tr>
+<tr class="row-even"><td><p>OLED visualization</p></td>
+<td><p>Sensor and navigation data are displayed correctly.</p></td>
+<td><p>Pending</p></td>
+</tr>
+<tr class="row-odd"><td><p>Button control</p></td>
+<td><p>Display mode changes after pressing the button.</p></td>
+<td><p>Pending</p></td>
+</tr>
+<tr class="row-even"><td><p>Wi-Fi connection</p></td>
+<td><p>The device connects to the configured network.</p></td>
+<td><p>Pending</p></td>
+</tr>
+<tr class="row-odd"><td><p>Wi-Fi signal indication</p></td>
+<td><p>Signal strength is displayed correctly.</p></td>
+<td><p>Pending</p></td>
+</tr>
+<tr class="row-even"><td><p>Wi-Fi disconnection</p></td>
+<td><p>The Wi-Fi icon starts blinking.</p></td>
+<td><p>Pending</p></td>
+</tr>
+<tr class="row-odd"><td><p>Wi-Fi reconnection</p></td>
+<td><p>The system attempts to restore the connection.</p></td>
+<td><p>Pending</p></td>
+</tr>
+<tr class="row-even"><td><p>IMU reconnection</p></td>
+<td><p>The sensor is reinitialized and recalibrated.</p></td>
+<td><p>Pending</p></td>
+</tr>
+<tr class="row-odd"><td><p>System stability</p></td>
+<td><p>The application operates without unexpected interruption.</p></td>
+<td><p>Pending</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="error-handling-and-recovery">
+<h2>Error Handling and Recovery<a class="headerlink" href="#error-handling-and-recovery" title="Link to this heading"></a></h2>
+<p>The application includes mechanisms designed to improve system reliability:</p>
+<ul class="simple">
+<li><p>IMU communication errors are detected and reported.</p></li>
+<li><p>Unavailable IMU measurements are cleared.</p></li>
+<li><p>Disconnected IMU sensors are periodically reinitialized.</p></li>
+<li><p>Wi-Fi connection errors are reported.</p></li>
+<li><p>Wi-Fi reconnection is attempted automatically.</p></li>
+<li><p>GPS data freshness is monitored using a timeout.</p></li>
+<li><p>Button input is protected by software debouncing.</p></li>
+</ul>
+</section>
+<section id="final-integrated-application">
+<h2>Final Integrated Application<a class="headerlink" href="#final-integrated-application" title="Link to this heading"></a></h2>
+<p>The main application coordinates all software modules and manages
+communication between the hardware components.</p>
+<p><strong>Main Python Code:</strong> <a class="reference external" href="LINK_TO_MAIN_CODE">main.py</a></p>
+<p>The <code class="docutils literal notranslate"><span class="pre">main.py</span></code> target is retained from the source README as a placeholder;
+replace <code class="docutils literal notranslate"><span class="pre">LINK_TO_MAIN_CODE</span></code> with the actual repository path when it is known.</p>
+</section>
+<section id="verification-conclusion">
+<h2>Verification Conclusion<a class="headerlink" href="#verification-conclusion" title="Link to this heading"></a></h2>
+<p>The integrated application includes sensor measurements, navigation
+processing, Wi-Fi monitoring, and an interactive display interface.</p>
+<p>Final verification results will be documented after completion of the hardware
+testing.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="integration.html" class="btn btn-neutral float-left" title="System Integration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="team.html" class="btn btn-neutral float-right" title="Member Roles" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Tadeas Klimt, Josef Cvejn, Pavel Curda.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

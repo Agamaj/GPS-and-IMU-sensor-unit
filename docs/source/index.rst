@@ -1,32 +1,22 @@
-.. GPS and IMU Sensor Unit documentation master file, created by
-   sphinx-quickstart on Sun Nov 29 18:03:49 2026.
-   You can adapt this file completely to your liking, but it should at least
-   contain the root `toctree` directive.
+GPS and IMU Sensor Unit
+=======================
 
-GPS and IMU Sensor Unit documentation
-=====================================
+This documentation describes the GPS and IMU Sensor Unit built around a
+Raspberry Pi Pico W. The system combines a GPS NEO-6M module, an MPU-6050
+accelerometer and gyroscope, and an SSD1306 OLED display. It is implemented
+in MicroPython.
 
-Welcome to the documentation of the GPS and
-IMU Sensor Unit.
-
-This project implements a navigation and
-measurement device based on Raspberry Pi Pico W.
-
-The device integrates:
-
-* NEO-6M GPS module
-* MPU-6050 accelerometer and gyroscope
-* SSD1306 OLED display
+The documentation is split into the following sections:
 
 .. toctree::
    :maxdepth: 2
-   :caption: Contents:
+   :caption: Documentation
 
-   introduction
+   overview
    hardware
-   software_architecture
-   installation
-   usage
+   software
    testing
-   troubleshooting
+   integration
+   verification
+   team
    api/index

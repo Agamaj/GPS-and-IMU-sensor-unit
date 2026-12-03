@@ -1,0 +1,232 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Overview &mdash; GPS and IMU Sensor Unit  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Hardware" href="hardware.html" />
+    <link rel="prev" title="GPS and IMU Sensor Unit" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            GPS and IMU Sensor Unit
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">System Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#device-functionality">Device Functionality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#program-functionality-and-timing">Program Functionality and Timing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#task-scheduling">Task Scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#timing-and-concurrency">Timing and Concurrency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#error-handling">Error Handling</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="hardware.html">Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software.html">Software</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Hardware Component Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">System Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">System Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="team.html">Member Roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">GPS and IMU Sensor Unit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">System Overview</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/overview.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="system-overview">
+<h1>System Overview<a class="headerlink" href="#system-overview" title="Link to this heading"></a></h1>
+<section id="device-functionality">
+<h2>Device Functionality<a class="headerlink" href="#device-functionality" title="Link to this heading"></a></h2>
+<p>Every second, the microcontroller (MCU) reads raw sensor data and computes
+location, acceleration/speed, and the direction of movement. Results are
+shown on the OLED display. A small direction arrow or GPS and Wi-Fi indicators
+for network stability may also be added. These visual indicators are optional
+and do not need to be included in the code.</p>
+</section>
+<section id="program-functionality-and-timing">
+<h2>Program Functionality and Timing<a class="headerlink" href="#program-functionality-and-timing" title="Link to this heading"></a></h2>
+<p>The main application integrates the GPS NEO-6M, MPU-6050, and SSD1306 OLED
+display using MicroPython on the Raspberry Pi Pico W.</p>
+<p>The program uses a non-blocking main loop with periodically scheduled
+operations based on <code class="docutils literal notranslate"><span class="pre">time.ticks_ms()</span></code>.</p>
+</section>
+<section id="task-scheduling">
+<h2>Task Scheduling<a class="headerlink" href="#task-scheduling" title="Link to this heading"></a></h2>
+<p>The application schedules the following tasks:</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Task schedule</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Task</p></th>
+<th class="head"><p>Interval</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>GPS data processing</p></td>
+<td><p>Every main loop iteration</p></td>
+<td><p>Processes incoming NMEA data.</p></td>
+</tr>
+<tr class="row-odd"><td><p>IMU measurement</p></td>
+<td><p>20 ms (50 Hz)</p></td>
+<td><p>Reads acceleration and angular velocity from the MPU-6050.</p></td>
+</tr>
+<tr class="row-even"><td><p>OLED update</p></td>
+<td><p>150 ms (~6.67 Hz)</p></td>
+<td><p>Updates sensor data, navigation, and status icons.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Wi-Fi connection check</p></td>
+<td><p>5000 ms (5 s)</p></td>
+<td><p>Checks connection status and attempts reconnection if necessary.</p></td>
+</tr>
+<tr class="row-even"><td><p>Wi-Fi icon blinking</p></td>
+<td><p>750 ms</p></td>
+<td><p>Indicates disconnected Wi-Fi using a periodic timer.</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPS data timeout</p></td>
+<td><p>3000 ms (3 s)</p></td>
+<td><p>Determines whether received GPS data is recent.</p></td>
+</tr>
+<tr class="row-even"><td><p>Button debounce</p></td>
+<td><p>250 ms</p></td>
+<td><p>Prevents unintended multiple screen switches.</p></td>
+</tr>
+<tr class="row-odd"><td><p>IMU reconnection attempt</p></td>
+<td><p>2000 ms (2 s)</p></td>
+<td><p>Attempts to restore communication with the MPU-6050.</p></td>
+</tr>
+<tr class="row-even"><td><p>Initial IMU calibration</p></td>
+<td><p>Once at startup (~600 ms)</p></td>
+<td><p>Calculates offsets using 60 samples with a 10 ms delay.</p></td>
+</tr>
+<tr class="row-odd"><td><p>IMU recalibration</p></td>
+<td><p>After reconnection (~200 ms)</p></td>
+<td><p>Uses 40 samples with a 5 ms delay.</p></td>
+</tr>
+<tr class="row-even"><td><p>Main loop delay</p></td>
+<td><p>5 ms</p></td>
+<td><p>Reduces unnecessary CPU usage.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="timing-and-concurrency">
+<h2>Timing and Concurrency<a class="headerlink" href="#timing-and-concurrency" title="Link to this heading"></a></h2>
+<p>The application uses cooperative task scheduling based on
+<code class="docutils literal notranslate"><span class="pre">time.ticks_ms()</span></code> and <code class="docutils literal notranslate"><span class="pre">time.ticks_diff()</span></code>.</p>
+<p>Individual operations are executed at predefined intervals within the main
+loop. A separate periodic hardware timer controls the blinking Wi-Fi status
+icon.</p>
+<p>The display mode is controlled manually using a push button connected to
+GPIO17.</p>
+<p>The specified intervals represent nominal software timing. Actual execution
+times may vary depending on communication, sensor calibration, and Wi-Fi
+reconnection.</p>
+</section>
+<section id="error-handling">
+<h2>Error Handling<a class="headerlink" href="#error-handling" title="Link to this heading"></a></h2>
+<p>The program includes basic error handling:</p>
+<ul class="simple">
+<li><p>Invalid GPS fixes are clearly indicated.</p></li>
+<li><p>Outdated GPS coordinates are rejected.</p></li>
+<li><p>I2C devices are checked during initialization.</p></li>
+<li><p>Sensor communication errors are reported.</p></li>
+<li><p>Unavailable IMU data is not displayed as a valid measurement.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The listed intervals are software scheduling targets. Actual timing may
+vary depending on UART data processing, I2C communication, and display
+updates.</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="GPS and IMU Sensor Unit" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="hardware.html" class="btn btn-neutral float-right" title="Hardware" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Tadeas Klimt, Josef Cvejn, Pavel Curda.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GPS and IMU Sensor Unit documentation &mdash; GPS and IMU Sensor Unit  documentation</title>
+  <title>GPS and IMU Sensor Unit &mdash; GPS and IMU Sensor Unit  documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
@@ -19,7 +19,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Hardware Architecture" href="hardware.html" /> 
+    <link rel="next" title="System Overview" href="overview.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -41,9 +41,15 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="hardware.html">Hardware Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">System Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hardware.html">Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software.html">Software</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Hardware Component Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">System Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">System Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="team.html">Member Roles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/index.html">API reference</a></li>
 </ul>
 
@@ -61,7 +67,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">GPS and IMU Sensor Unit documentation</li>
+      <li class="breadcrumb-item active">GPS and IMU Sensor Unit</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -71,28 +77,61 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="gps-and-imu-sensor-unit-documentation">
-<h1>GPS and IMU Sensor Unit documentation<a class="headerlink" href="#gps-and-imu-sensor-unit-documentation" title="Link to this heading"></a></h1>
-<p>Welcome to the documentation of the GPS and
-IMU Sensor Unit.</p>
-<p>This project implements a navigation and
-measurement device based on Raspberry Pi Pico W.</p>
-<p>The device integrates:</p>
-<ul class="simple">
-<li><p>NEO-6M GPS module</p></li>
-<li><p>MPU-6050 accelerometer and gyroscope</p></li>
-<li><p>SSD1306 OLED display</p></li>
-</ul>
+  <section id="gps-and-imu-sensor-unit">
+<h1>GPS and IMU Sensor Unit<a class="headerlink" href="#gps-and-imu-sensor-unit" title="Link to this heading"></a></h1>
+<p>This documentation describes the GPS and IMU Sensor Unit built around a
+Raspberry Pi Pico W. The system combines a GPS NEO-6M module, an MPU-6050
+accelerometer and gyroscope, and an SSD1306 OLED display. It is implemented
+in MicroPython.</p>
+<p>The documentation is split into the following sections:</p>
 <div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="hardware.html">Hardware Architecture</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="hardware.html#microcontroller">Microcontroller</a></li>
-<li class="toctree-l2"><a class="reference internal" href="hardware.html#gps-module">GPS Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="hardware.html#imu-sensor">IMU Sensor</a></li>
-<li class="toctree-l2"><a class="reference internal" href="hardware.html#oled-display">OLED Display</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">System Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#device-functionality">Device Functionality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#program-functionality-and-timing">Program Functionality and Timing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#task-scheduling">Task Scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#timing-and-concurrency">Timing and Concurrency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#error-handling">Error Handling</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="hardware.html">Hardware</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="hardware.html#bill-of-materials-bom">Bill of Materials (BOM)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware.html#communication-interfaces">Communication Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware.html#pin-connections">Pin Connections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware.html#power-supply">Power Supply</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware.html#schematic">Schematic</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="software.html">Software</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="software.html#software-environment">Software Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software.html#project-functionality">Project Functionality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software.html#software-architecture">Software Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="software.html#main-application">Main Application</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Hardware Component Testing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#mpu-6050-gyroscope-and-accelerometer">MPU-6050 - Gyroscope and Accelerometer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#neo-6m-module">NEO-6M Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#ssd1306-oled-display">SSD1306 - OLED Display</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">System Integration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="integration.html#integration-of-gps-imu-and-oled-display">Integration of GPS, IMU, and OLED Display</a></li>
+<li class="toctree-l2"><a class="reference internal" href="integration.html#software-integration">Software Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="integration.html#main-application">Main Application</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">System Verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="verification.html#objective">Objective</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verification.html#implemented-system-features">Implemented System Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verification.html#functional-verification">Functional Verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verification.html#error-handling-and-recovery">Error Handling and Recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verification.html#final-integrated-application">Final Integrated Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verification.html#verification-conclusion">Verification Conclusion</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="team.html">Member Roles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/index.html">API reference</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api/gps.html">gps_lib.py</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/imu.html">gyros_lib.py</a></li>
@@ -107,7 +146,7 @@ measurement device based on Raspberry Pi Pico W.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="hardware.html" class="btn btn-neutral float-right" title="Hardware Architecture" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="overview.html" class="btn btn-neutral float-right" title="System Overview" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hardware Architecture &mdash; GPS and IMU Sensor Unit  documentation</title>
+  <title>Hardware &mdash; GPS and IMU Sensor Unit  documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
@@ -19,8 +19,8 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="API reference" href="api/index.html" />
-    <link rel="prev" title="GPS and IMU Sensor Unit documentation" href="index.html" /> 
+    <link rel="next" title="Software" href="software.html" />
+    <link rel="prev" title="System Overview" href="overview.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -42,15 +42,27 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul class="current">
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Hardware Architecture</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#microcontroller">Microcontroller</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#gps-module">GPS Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#imu-sensor">IMU Sensor</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#oled-display">OLED Display</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">System Overview</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Hardware</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#bill-of-materials-bom">Bill of Materials (BOM)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#communication-interfaces">Communication Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#pin-connections">Pin Connections</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#gps-neo-6m">GPS NEO-6M</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#imu-mpu-6050">IMU MPU-6050</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#oled-ssd1306">OLED SSD1306</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="#power-supply">Power Supply</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#schematic">Schematic</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="software.html">Software</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Hardware Component Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">System Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">System Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="team.html">Member Roles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/index.html">API reference</a></li>
 </ul>
 
@@ -68,7 +80,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Hardware Architecture</li>
+      <li class="breadcrumb-item active">Hardware</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/hardware.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -78,38 +90,163 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="hardware-architecture">
-<h1>Hardware Architecture<a class="headerlink" href="#hardware-architecture" title="Link to this heading"></a></h1>
-<section id="microcontroller">
-<h2>Microcontroller<a class="headerlink" href="#microcontroller" title="Link to this heading"></a></h2>
-<p>The Raspberry Pi Pico W is the central
-processing unit of the project.</p>
+  <section id="hardware">
+<h1>Hardware<a class="headerlink" href="#hardware" title="Link to this heading"></a></h1>
+<p>This project uses a Raspberry Pi Pico W microcontroller to collect GPS
+position data and measurements from an IMU sensor. The measured values are
+displayed on an OLED screen.</p>
+<section id="bill-of-materials-bom">
+<h2>Bill of Materials (BOM)<a class="headerlink" href="#bill-of-materials-bom" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Hardware components</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 6.0%" />
+<col style="width: 24.0%" />
+<col style="width: 24.0%" />
+<col style="width: 12.0%" />
+<col style="width: 34.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>No.</p></th>
+<th class="head"><p>Component</p></th>
+<th class="head"><p>Model</p></th>
+<th class="head"><p>Quantity</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Microcontroller</p></td>
+<td><p>Raspberry Pi Pico W</p></td>
+<td><p>1</p></td>
+<td><p>Main control unit</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>GPS Module</p></td>
+<td><p>u-blox NEO-6M</p></td>
+<td><p>1</p></td>
+<td><p>GPS position and speed</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Gyroscope &amp; Accelerometer</p></td>
+<td><p>MPU-6050 (GY-521)</p></td>
+<td><p>1</p></td>
+<td><p>Angular velocity and acceleration</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>OLED Display</p></td>
+<td><p>SSD1306 (I2C, 128x64)</p></td>
+<td><p>1</p></td>
+<td><p>Displaying measured data</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Pressure Sensor (Optional)</p></td>
+<td><p>BMP280 / BME280</p></td>
+<td><p>1</p></td>
+<td><p>Atmospheric pressure measurement</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Breadboard</p></td>
+<td><p>400/830 tie-points</p></td>
+<td><p>1</p></td>
+<td><p>Prototype assembly</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>Jumper Wires</p></td>
+<td><p>Dupont</p></td>
+<td><p>1 set</p></td>
+<td><p>Electrical connections</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>USB Cable</p></td>
+<td><p>Micro-USB</p></td>
+<td><p>1</p></td>
+<td><p>Power supply and programming</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>Button</p></td>
+<td><p>Unknown</p></td>
+<td><p>1</p></td>
+<td><p>Switching between screen modes</p></td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="gps-module">
-<h2>GPS Module<a class="headerlink" href="#gps-module" title="Link to this heading"></a></h2>
-<p>The NEO-6M GPS module communicates with
-the microcontroller through UART0.</p>
-<p>The module provides:</p>
+<section id="communication-interfaces">
+<h2>Communication Interfaces<a class="headerlink" href="#communication-interfaces" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-text">Communication interfaces</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 25.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Interface</p></th>
+<th class="head"><p>Pico W Pins</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>GPS NEO-6M</p></td>
+<td><p>UART0</p></td>
+<td><p>GP0 (TX), GP1 (RX)</p></td>
+</tr>
+<tr class="row-odd"><td><p>IMU MPU-6050</p></td>
+<td><p>I2C0</p></td>
+<td><p>GP4 (SDA), GP5 (SCL)</p></td>
+</tr>
+<tr class="row-even"><td><p>OLED SSD1306</p></td>
+<td><p>I2C0</p></td>
+<td><p>GP4 (SDA), GP5 (SCL)</p></td>
+</tr>
+</tbody>
+</table>
+<p>The IMU sensor and OLED display share the same I2C bus.</p>
+</section>
+<section id="pin-connections">
+<h2>Pin Connections<a class="headerlink" href="#pin-connections" title="Link to this heading"></a></h2>
+<section id="gps-neo-6m">
+<h3>GPS NEO-6M<a class="headerlink" href="#gps-neo-6m" title="Link to this heading"></a></h3>
 <ul class="simple">
-<li><p>Latitude</p></li>
-<li><p>Longitude</p></li>
-<li><p>Speed</p></li>
-<li><p>GPS fix status</p></li>
+<li><p>GPS TX -&gt; Pico GP1 (UART0 RX)</p></li>
+<li><p>GPS RX -&gt; Pico GP0 (UART0 TX)</p></li>
+<li><p>GPS VCC -&gt; Compatible power supply</p></li>
+<li><p>GPS GND -&gt; Pico GND</p></li>
 </ul>
 </section>
-<section id="imu-sensor">
-<h2>IMU Sensor<a class="headerlink" href="#imu-sensor" title="Link to this heading"></a></h2>
-<p>The MPU-6050 communicates through I2C0.</p>
-<p>It provides:</p>
+<section id="imu-mpu-6050">
+<h3>IMU MPU-6050<a class="headerlink" href="#imu-mpu-6050" title="Link to this heading"></a></h3>
 <ul class="simple">
-<li><p>Three-axis acceleration</p></li>
-<li><p>Three-axis angular velocity</p></li>
+<li><p>VCC -&gt; Pico 3V3</p></li>
+<li><p>GND -&gt; Pico GND</p></li>
+<li><p>SDA -&gt; Pico GP4</p></li>
+<li><p>SCL -&gt; Pico GP5</p></li>
 </ul>
 </section>
-<section id="oled-display">
-<h2>OLED Display<a class="headerlink" href="#oled-display" title="Link to this heading"></a></h2>
-<p>The SSD1306 display communicates through I2C0.</p>
-<p>It displays the collected GPS and IMU data.</p>
+<section id="oled-ssd1306">
+<h3>OLED SSD1306<a class="headerlink" href="#oled-ssd1306" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>VCC -&gt; Pico 3V3</p></li>
+<li><p>GND -&gt; Pico GND</p></li>
+<li><p>SDA -&gt; Pico GP4</p></li>
+<li><p>SCL -&gt; Pico GP5</p></li>
+</ul>
+</section>
+</section>
+<section id="power-supply">
+<h2>Power Supply<a class="headerlink" href="#power-supply" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Raspberry Pi Pico W: 5 V via USB</p></li>
+<li><p>IMU MPU-6050: 3.3 V</p></li>
+<li><p>OLED SSD1306: 3.3 V</p></li>
+<li><p>GPS NEO-6M: According to module specifications</p></li>
+<li><p>Common GND for all components</p></li>
+</ul>
+</section>
+<section id="schematic">
+<h2>Schematic<a class="headerlink" href="#schematic" title="Link to this heading"></a></h2>
+<img alt="GPS and IMU Sensor Unit schematic" class="align-center" src="_images/Schema10.png" />
 </section>
 </section>
 
@@ -117,8 +254,8 @@ the microcontroller through UART0.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="index.html" class="btn btn-neutral float-left" title="GPS and IMU Sensor Unit documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="api/index.html" class="btn btn-neutral float-right" title="API reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="overview.html" class="btn btn-neutral float-left" title="System Overview" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="software.html" class="btn btn-neutral float-right" title="Software" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
