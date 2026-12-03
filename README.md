@@ -347,11 +347,63 @@ and manages communication between the hardware components.
 ###  Verification Conclusion
 ________________________________________
 
-The integrated application includes sensor measurements,
+##  The integrated application includes sensor measurements,
+
 navigation processing, Wi-Fi monitoring and an interactive
 display interface.
 Final verification results will be documented after
 completion of the hardware testing.
+________________________________________
+
+##  Final Demonstration
+
+###  Project Overview
+
+The GPS and IMU Sensor Unit integrates satellite
+navigation, inertial measurements, wireless connectivity
+and an interactive graphical user interface into a
+single embedded system.
+
+###  Demonstrated Features
+
+-	GPS position and speed measurement.
+-	Three-axis acceleration measurement.
+-	Three-axis angular velocity measurement.
+-	Automatic gyroscope calibration.
+-	GPS-based directional navigation.
+-	Interactive OLED display.
+-	Manual screen switching.
+-	Wi-Fi connection and signal strength indication.
+-	Automatic sensor and network reconnection.
+
+###  Final Prototype
+
+<!-- Insert photographs of the final device here. -->
+
+###  Demonstration Video
+
+[Project Demonstration](LINK_TO_VIDEO)
+
+###   Final Project Conclusion
+
+The project combines multiple hardware components
+and software modules into an integrated embedded
+system based on the Raspberry Pi Pico W.
+The modular software architecture simplifies
+maintenance, testing and future development.
+The application implements periodic sensor
+measurements, cooperative task scheduling,
+communication error handling and automatic
+reconnection mechanisms.
+
+###  Future Improvements
+
+-	Battery-powered operation.
+-	Dedicated protective enclosure.
+-	GPS route recording.
+-	Wireless transmission of measured data.
+-	Advanced sensor fusion.
+-	Improved power management.
 
 
 
