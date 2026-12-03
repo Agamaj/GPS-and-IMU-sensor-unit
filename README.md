@@ -18,7 +18,7 @@ The device also provides GPS status indication,
 Wi-Fi connection monitoring, signal strength
 visualization and automatic sensor reconnection.
 However directional arrow won't work if there's no GPS signal.
-Part of this repository is documentation in Sphinx and can be found in (docs/)
+Part of this repository is documentation in Sphinx and can be found in /docs folder
 
 ###  Program Functionality and Timing
 
