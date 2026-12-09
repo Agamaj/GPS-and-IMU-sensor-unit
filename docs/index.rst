@@ -1,8 +1,22 @@
-Pico W GPS & IMU Documentation
-==============================
+GPS and IMU Sensor Unit
+=======================
 
-Documentation of firmware for Raspberry Pi Pico W (GPS NEO-6M, MPU6050, SH1106 OLED).
+This documentation describes the GPS and IMU Sensor Unit built around a
+Raspberry Pi Pico W. The system combines a GPS NEO-6M module, an MPU-6050
+accelerometer and gyroscope, and an SSD1306 OLED display. It is implemented
+in MicroPython.
+
+The documentation is split into the following sections:
 
 .. toctree::
    :maxdepth: 2
-   :caption: Obsah:
+   :caption: Documentation
+
+   overview
+   hardware
+   software
+   testing
+   integration
+   verification
+   team
+   api/index
