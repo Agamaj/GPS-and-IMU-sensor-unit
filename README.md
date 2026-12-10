@@ -1,5 +1,8 @@
 # GPS and IMU Sensor Unit
 
+##  Documentation
+This repository includes both the README.md which you are reading now, and separate (documentation](https://agamaj.github.io/GPS-and-IMU-sensor-unit/) hosted via GitHub pages, created using Sphinx.It also contains code documentation through docstrings.
+
 ##  Device Functionality
 The GPS and IMU Sensor Unit is a portable navigation
 and motion measurement device based on the Raspberry
