@@ -256,7 +256,7 @@ The main application is responsible for:
 
 The main program combines the individual modules into one application.
 
-**Main Python Code:** [main.py](LINK_TO_MAIN_CODE)
+**Main Python Code:** [main.py](/dev/main.py)
 
 
 ##  System Verification
@@ -344,7 +344,7 @@ ________________________________________
 The main application coordinates all software modules
 and manages communication between the hardware components.
 
-**Main Python Code:** [main.py](LINK_TO_MAIN_CODE)
+**Main Python Code:** [main.py](/dev/main.py)
 
 ###  Verification Conclusion
 ________________________________________
@@ -385,7 +385,7 @@ single embedded system.
 
 ###  Demonstration Video
 
-[Project Demonstration](LINK_TO_VIDEO)
+[Project Demonstration](/Schema/Demo.mp4)
 
 ###   Final Project Conclusion
 
