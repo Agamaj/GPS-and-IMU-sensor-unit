@@ -26,7 +26,7 @@ The main application integrates the GPS NEO-6M,
 MPU-6050 and SSD1306 OLED display using MicroPython
 on the Raspberry Pi Pico W.
 
-The program uses a non-blocking mn loop with
+The program uses a non-blocking main loop with
 periodically scheduled operations based on
   `time.ticks_ms()`.
 
